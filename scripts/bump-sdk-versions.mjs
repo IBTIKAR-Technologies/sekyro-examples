@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Moves every SDK pin in examples/ to the latest published release:
-// npm `next` for @sekyro/*, Maven Central for ai.sekyro:sekyro-bom, pub.dev
+// the newest of npm `latest` and `next` for @sekyro/*, Maven Central for ai.sekyro:sekyro-bom, pub.dev
 // for sekyro_flutter, the sekyro-ios-dist tags for SekyroKit.
 //
 //   node examples/scripts/bump-sdk-versions.mjs [--dry-run]
@@ -27,7 +27,11 @@ async function getText(url) {
   return res.text();
 }
 
-const npmNext = async (name) => (await getJson(`https://registry.npmjs.org/-/package/${name}/dist-tags`)).next;
+/** The newest of npm `latest` and `next`: a stable release once it exists, else the newest rc. */
+const npmNewest = async (name) => {
+  const tags = await getJson(`https://registry.npmjs.org/-/package/${name}/dist-tags`);
+  return [tags.latest, tags.next].filter(Boolean).sort(compareVersions).at(-1);
+};
 const pubLatest = async (name) => (await getJson(`https://pub.dev/api/packages/${name}`)).latest.version;
 const mavenLatest = async (group, artifact) => {
   const xml = await getText(`https://repo1.maven.org/maven2/${group.replaceAll(".", "/")}/${artifact}/maven-metadata.xml`);
@@ -71,7 +75,7 @@ const npmPin = (pkg) => ({ pattern: new RegExp(String.raw`("${pkg.replace("/", "
 const PINS = [
   ...["@sekyro/node", "@sekyro/web", "@sekyro/react", "@sekyro/react-native", "@sekyro/elements", "@sekyro/cli"].map((pkg) => ({
     label: pkg,
-    latest: () => npmNext(pkg),
+    latest: () => npmNewest(pkg),
     files: ["node-express", "web-vanilla", "react-vite", "nextjs-app-router", "vue", "angular", "react-native"].map((s) => `${s}/package.json`),
     ...npmPin(pkg),
   })),

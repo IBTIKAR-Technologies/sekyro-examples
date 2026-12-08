@@ -159,10 +159,10 @@ packages:
     dependency: "direct main"
     description:
       name: sekyro_flutter
-      sha256: ccdf2b616d5f128257adee57349ff3c17fbf819546bb9c2d7e12b4e4e3140cd9
+      sha256: f1a12a3106ad103c41afc78e97144d3e9cf5b1b72e99a011046132ef18335a57
       url: "https://pub.dev"
     source: hosted
-    version: "0.1.0-rc.25"
+    version: "0.1.0"
   sky_engine:
     dependency: transitive
     description: flutter
