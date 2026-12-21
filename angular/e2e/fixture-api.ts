@@ -28,6 +28,9 @@ export interface Fixture {
 }
 
 export async function installFixture(page: Page): Promise<Fixture> {
+  // A real phone reports several touch points. Playwright's phone presets report one, as DevTools device emulation
+  // does, and the SDK sends such a browser to "continue on your phone".
+  await page.addInitScript(() => Object.defineProperty(Navigator.prototype, "maxTouchPoints", { get: () => 5, configurable: true }));
   let view: Json = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "fixtures/session-view.json"), "utf8"));
   view.expiresAt = new Date(Date.now() + 30 * 60_000).toISOString();
   const calls: string[] = [];
