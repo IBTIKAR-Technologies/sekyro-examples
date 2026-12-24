@@ -191,7 +191,6 @@ export function Verification(props: VerificationProps) {
           locale={locale}
           dir={dir}
           colorScheme="system"
-          assetBaseUrl="/models-v3"
           onStep={onStep}
           onResult={onResult}
           onClose={(event) => {
