@@ -32,7 +32,7 @@ flutter run --dart-define=EXAMPLE_SERVER_URL=http://<your computer's LAN address
 Debug builds allow plain `http` to a local server: Android through a debug-only network security config
 (`android/app/src/debug`), iOS through `NSAllowsLocalNetworking`. Use `https` for anything else.
 
-The native SDKs come from their public releases: `ai.sekyro:sekyro-ui` from Maven Central, and `SekyroKit` from the
+The native SDKs come from their public releases: `ai.sekyro:sekyro-ui` from `https://maven.sekyro.ai` (the plugin adds the repository), and `SekyroKit` from the
 public `sekyro-ios-dist` podspec named in `ios/Podfile` (`pod install` runs with `flutter run`). To read document
 chips on an iPhone, add the Near Field Communication Tag Reading capability to the Runner target.
 

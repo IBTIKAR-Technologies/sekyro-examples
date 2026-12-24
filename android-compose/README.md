@@ -1,6 +1,6 @@
 # Sekyro AI: Android Compose example
 
-A Jetpack Compose app that runs the Sekyro Android drop-in (`ai.sekyro:sekyro-ui` from Maven Central, through
+A Jetpack Compose app that runs the Sekyro Android drop-in (`ai.sekyro:sekyro-ui` from `https://maven.sekyro.ai`, through
 `ai.sekyro:sekyro-bom`). It asks the [`node-express`](../node-express) example server for a client token, starts the
 verification flow with `Sekyro.start`, shows the step events and the display-only result from the SDK, then polls
 the server for the verdict.

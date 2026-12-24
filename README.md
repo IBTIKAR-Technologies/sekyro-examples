@@ -15,7 +15,7 @@ development builds.
 | [`react-native`](react-native) | The React Native drop-in (New Architecture) | `@sekyro/react-native` |
 | [`flutter`](flutter) | The Flutter drop-in | `sekyro_flutter` |
 | [`ios-swiftui`](ios-swiftui) | SekyroKit from SwiftUI | SekyroKit (Swift Package Manager) |
-| [`android-compose`](android-compose) | The Android drop-in from Jetpack Compose | `ai.sekyro` (Maven Central) |
+| [`android-compose`](android-compose) | The Android drop-in from Jetpack Compose | `ai.sekyro` (maven.sekyro.ai) |
 
 Every sample pins a published SDK version and builds on its own: copy its folder anywhere and follow its README.
 

@@ -34,7 +34,8 @@ Debug builds allow plain `http` to a local server: Android through the debug-onl
 placeholder of the React Native Gradle plugin, iOS through `NSAllowsLocalNetworking`. Use `https` for anything else.
 
 On iOS, `pod install` adds `SekyroKit` from the public `sekyro-ios-dist` podspec at the version that
-`@sekyro/react-native` pins. On Android, the native SDK (`ai.sekyro:sekyro-ui`) comes from Maven Central.
+`@sekyro/react-native` pins. On Android, the native SDK (`ai.sekyro:sekyro-ui`) comes from `https://maven.sekyro.ai`; the package adds
+that repository to the app's Gradle projects.
 
 Tap **Verify**. The app creates a session, opens the Sekyro flow full screen, lists the step events, and
 after the flow closes shows the SDK result and the server's verdict (`GET /sessions/:id`).

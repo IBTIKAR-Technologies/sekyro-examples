@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Moves every SDK pin in examples/ to the latest published release:
-// the newest of npm `latest` and `next` for @sekyro/*, Maven Central for ai.sekyro:sekyro-bom, pub.dev
+// the newest of npm `latest` and `next` for @sekyro/*, https://maven.sekyro.ai for ai.sekyro:sekyro-bom, pub.dev
 // for sekyro_flutter, the sekyro-ios-dist tags for SekyroKit.
 //
 //   node examples/scripts/bump-sdk-versions.mjs [--dry-run]
@@ -34,7 +34,7 @@ const npmNewest = async (name) => {
 };
 const pubLatest = async (name) => (await getJson(`https://pub.dev/api/packages/${name}`)).latest.version;
 const mavenLatest = async (group, artifact) => {
-  const xml = await getText(`https://repo1.maven.org/maven2/${group.replaceAll(".", "/")}/${artifact}/maven-metadata.xml`);
+  const xml = await getText(`https://maven.sekyro.ai/${group.replaceAll(".", "/")}/${artifact}/maven-metadata.xml`);
   const latest = /<latest>([^<]+)<\/latest>/.exec(xml)?.[1];
   if (!latest) throw new Error(`${group}:${artifact}: no <latest> in maven-metadata.xml`);
   return latest;
